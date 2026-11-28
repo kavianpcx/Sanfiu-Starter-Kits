@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Your account{% endblock %}
+{% block content %}
+<section class="sitekit-panel sitekit-account">
+  <h1>Your account</h1>
+  <p>{{ request.user.get_username }} · {{ request.user.email }}</p>
+  {% if entries is not None %}
+    <h2>Activity</h2>
+    <ul class="sitekit-list">
+      {% for entry in entries %}
+        <li><a href="{{ entry.account_url }}">{{ entry.account_label }}</a> <small>{{ entry.created_at|date:"M j, Y" }}</small></li>
+      {% empty %}
+        <li>Your activity will appear here when you use the site while signed in.</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+  {% if places is not None %}
+    <h2>Saved cities</h2>
+    <ul class="sitekit-list">
+      {% for city in places %}
+        <li><a href="{{ city.get_absolute_url }}">{{ city.name }}</a></li>
+      {% empty %}
+        <li>Open a city and use “Save city” to add it here.</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+  <form method="post" action="{% url 'sitekit:logout' %}" class="sitekit-form">
+    {% csrf_token %}<button type="submit">Sign out</button>
+  </form>
+</section>
+{% endblock %}

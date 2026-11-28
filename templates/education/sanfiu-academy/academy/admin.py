@@ -16,6 +16,14 @@ class CourseAdmin(admin.ModelAdmin):
     search_fields = ("title", "summary", "instructor")
     inlines = [LessonInline]
 
+@admin.register(Lesson)
+class LessonAdmin(admin.ModelAdmin):
+    list_display = ("title", "course", "position", "is_preview", "is_published")
+    list_filter = ("course", "is_preview", "is_published")
+    search_fields = ("title", "course__title")
+    prepopulated_fields = {"slug": ("title",)}
+
+
 @admin.register(Enrollment)
 class EnrollmentAdmin(admin.ModelAdmin):
     list_display = ("user", "course", "enrolled_at")

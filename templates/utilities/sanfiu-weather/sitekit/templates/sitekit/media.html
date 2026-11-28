@@ -1,0 +1,10 @@
+{% if site_profile.video %}
+  <section class="sitekit-video wrap">
+    <h2>Video</h2>
+    <video controls preload="metadata" {% if site_profile.cover %}poster="{{ site_profile.cover.url }}"{% endif %}>
+      <source src="{{ site_profile.video.url }}">
+      <a href="{{ site_profile.video.url }}">Download video</a>
+    </video>
+    {% if site_profile.video_description %}<div>{{ site_profile.video_description|linebreaks }}</div>{% endif %}
+  </section>
+{% endif %}

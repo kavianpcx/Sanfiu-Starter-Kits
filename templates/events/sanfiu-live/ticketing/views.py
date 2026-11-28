@@ -51,6 +51,7 @@ def book_event(request, slug):
                 return redirect(event.get_absolute_url())
             booking = Booking.objects.create(
                 event=event,
+                user=request.user if request.user.is_authenticated else None,
                 attendee_name=form.cleaned_data["attendee_name"],
                 email=form.cleaned_data["email"],
                 phone=form.cleaned_data["phone"],

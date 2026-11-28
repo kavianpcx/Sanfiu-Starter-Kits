@@ -5,6 +5,7 @@ from django.db import models
 from django.urls import reverse
 from django.core.validators import MinValueValidator
 
+from sitekit.media import bundled_image
 
 class Category(models.Model):
     name = models.CharField(max_length=80, unique=True)
@@ -39,6 +40,16 @@ class Product(models.Model):
     is_featured = models.BooleanField(default=False)
     is_active = models.BooleanField(default=True)
     created_at = models.DateTimeField(auto_now_add=True)
+
+    image = models.ImageField(upload_to="catalog/", blank=True)
+
+    @property
+    def display_image(self):
+        if self.image:
+            return self.image.url
+        if self.image_url:
+            return self.image_url
+        return bundled_image(self.slug)
 
     class Meta:
         ordering = ["-is_featured", "-created_at"]

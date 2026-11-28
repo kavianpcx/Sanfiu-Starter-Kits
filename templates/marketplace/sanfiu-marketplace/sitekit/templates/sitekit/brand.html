@@ -1,0 +1,2 @@
+{% if site_profile.logo %}<img class="sitekit-logo" src="{{ site_profile.logo.url }}" alt="{{ site_profile.name|default:'Home' }}">{% endif %}
+{% if site_profile.name %}{{ site_profile.name }}{% endif %}

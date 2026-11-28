@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}Create your account · Sanfiu Market{% endblock %}
+{% block title %}Create your account · {{ site_profile.name|default:"Sanfiu Market" }}{% endblock %}
 {% block content %}
 <section class="auth-page wrap">
   <div class="auth-art"><p class="eyebrow">YOUR OWN LITTLE CORNER</p><h1>Save the good<br><em>stuff for later.</em></h1><p>Create an account to keep your order history in one place.</p><div class="auth-art-stamp">SHOP<br>THOUGHTFULLY <b>✳</b></div></div>

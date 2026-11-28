@@ -1,9 +1,9 @@
 {% extends "base.html" %}
-{% block title %}{{ event.title }} · Sanfiu Tickets{% endblock %}
+{% block title %}{{ event.title }} · {{ site_profile.name|default:"Sanfiu Tickets" }}{% endblock %}
 {% block content %}
 <div class="breadcrumb wrap"><a href="{% url 'event_list' %}">Tickets</a><span>/</span>{{ event.get_category_display }}</div>
 <section class="show-detail wrap">
-  <div class="detail-poster"><img src="{{ event.image_url }}" alt="{{ event.title }} poster"><span>{{ event.get_category_display|upper }}</span></div>
+  <div class="detail-poster"><img src="{{ event.display_image }}" alt="{{ event.title }} poster"><span>{{ event.get_category_display|upper }}</span></div>
   <div class="show-detail-copy">
     <p class="eyebrow">{{ event.city }} · {{ event.venue }}</p>
     <h1>{{ event.title }}</h1>

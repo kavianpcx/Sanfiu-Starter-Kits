@@ -1,0 +1,5 @@
+{% if user.is_authenticated %}
+  <a href="{% url 'sitekit:account' %}">Account</a>
+{% else %}
+  <a href="{% url 'sitekit:login' %}">Sign in</a>
+{% endif %}

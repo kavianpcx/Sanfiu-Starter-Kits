@@ -1,8 +1,10 @@
 # Sanfiu Marketplace
 
-![Sanfiu Marketplace UI preview](preview.svg)
+![Sanfiu Marketplace UI preview](preview.webp)
 
-A multi-seller storefront with a seller application flow, admin review, seller-only product management, and per-item order fulfillment status. The admin panel is the marketplace operator's control center.
+[View mobile screenshot](preview-mobile.webp)
+
+A multi-seller storefront with a seller application flow, admin review, seller-only product management, and per-item order fulfillment status. Buyers can sign in to track orders or use the guest checkout. Admin manages sellers, listings, and orders.
 
 ## Stack
 
@@ -44,4 +46,12 @@ For local PostgreSQL with Docker Compose, set a local password in `.env` and run
 
 This starter records orders and inventory but does not process payment, calculate shipping or tax, issue refunds, send email, or pay out sellers. Seller order views expose the recipient's name, phone, and delivery address only for that seller's ordered products. Configure privacy notices, data retention, payment, shipping, and payout services for your business and jurisdiction. Docker Compose is for local development, not production. For a real marketplace, use PostgreSQL, a private `DJANGO_SECRET_KEY`, `DJANGO_DEBUG=0`, correct allowed hosts, HTTPS static hosting, rate limits for seller signup and login, and Django's deployment checklist. Never use the sample secrets in production.
 
-The software in this kit is MIT licensed. Sample photographs and remote services have separate terms.
+The software in this kit is MIT licensed. The included demo artwork is provided with the kit for use and replacement.
+
+## Site settings and media
+
+In Django admin, open **Website settings** and add a record. Set the site name, homepage headline and description, contact email, logo, cover photo, and optional MP4 or WebM. Set a text alternative when adding video. The app ships with local demo artwork. Where the content has an image field, upload an image in its admin editor or use an image URL.
+
+Uploaded files are served locally by the development server. On a deployment, configure public media storage and a media URL separately from the application origin. Password resets are printed to the terminal in development. For deployment, set `EMAIL_HOST`, `EMAIL_PORT`, `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD`, `EMAIL_USE_TLS`, and `DEFAULT_FROM_EMAIL` to your mail provider's settings.
+
+Use **Sign in** in the site header to access the visitor account and create a new account. Visitors can still browse without an account.

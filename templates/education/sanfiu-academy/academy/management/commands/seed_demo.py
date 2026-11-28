@@ -7,7 +7,7 @@ COURSES = [
         "summary": "A practical path from a rough idea to a clear, thoughtful interface.",
         "description": "Learn to turn a problem into a simple design direction. We will work through observation, hierarchy, color, type, and a small interface concept you can keep developing.",
         "instructor": "Mira Bennett", "estimated_hours": "2.5", "is_featured": True,
-        "cover_image_url": "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=1400&q=85",
+        "cover_image_url": "",
         "lessons": [
             ("Start with the problem", "start-with-the-problem", "Frame a useful design question before opening a design tool.", 12, True, "Good design begins with a clear question. Write down who you are designing for, what they need to do, and what currently gets in their way. Keep the first version specific and small."),
             ("Find the visual hierarchy", "find-the-visual-hierarchy", "Use scale and spacing to help people find their next step.", 18, False, "A page needs a clear first read. Choose one main message, one supporting detail, and one action. Give them different visual weight, then remove anything that competes with that order."),
@@ -20,7 +20,7 @@ COURSES = [
         "summary": "Learn the building blocks of Python by automating small, useful tasks.",
         "description": "Get comfortable with variables, lists, loops, and functions through short examples. The lessons focus on reading and shaping everyday data, with a final script you can adapt to your own workflow.",
         "instructor": "Jonah Reed", "estimated_hours": "3.0", "is_featured": True,
-        "cover_image_url": "https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=1400&q=85",
+        "cover_image_url": "",
         "lessons": [
             ("Your first Python script", "your-first-python-script", "See how a small script receives input and produces output.", 14, True, "A Python script is a set of instructions that run from top to bottom. Try changing a print statement and run the file again. Small edits are the fastest way to learn what each line does."),
             ("Store and shape information", "store-and-shape-information", "Use names, strings, numbers, and lists to represent information.", 22, False, "Variables give useful names to values. Lists group related values together. Choose names that describe the information so your future self can understand the script without guessing."),
@@ -33,7 +33,7 @@ COURSES = [
         "summary": "Make a flexible plan that leaves room for focused work and real breaks.",
         "description": "Build a planning routine around your actual energy and responsibilities. This short course covers priorities, time blocks, buffers, and a weekly review you can keep lightweight.",
         "instructor": "Leila Morgan", "estimated_hours": "1.5", "is_featured": False,
-        "cover_image_url": "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1400&q=85",
+        "cover_image_url": "",
         "lessons": [
             ("Choose what matters this week", "choose-what-matters-this-week", "Separate important outcomes from the noise of a long task list.", 11, True, "Write down everything asking for your attention. Circle the outcomes that would make the week feel useful. Keep the list short enough that your time and energy can reasonably support it."),
             ("Give work a realistic home", "give-work-a-realistic-home", "Use flexible blocks and leave space for interruptions.", 16, False, "Estimate the time a task needs, then give it a block with a little room around it. A plan is a guide, not a promise that every day will go exactly as expected."),

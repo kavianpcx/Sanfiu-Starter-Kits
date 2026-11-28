@@ -1,0 +1,18 @@
+.sitekit-logo { display: inline-block; width: auto; max-width: 120px; max-height: 36px; object-fit: contain; vertical-align: middle; }
+.sitekit-panel { width: min(100% - 32px, 550px); margin: 48px auto 72px; padding: clamp(20px, 5vw, 44px); color: #182321; background: #fff; border: 1px solid #d7dfdb; border-radius: 16px; font-size: 16px; }
+.sitekit-panel h1 { margin: 0 0 14px; font-size: clamp(30px, 6vw, 46px); line-height: 1.08; }
+.sitekit-panel h2 { margin-top: 30px; font-size: 21px; }
+.sitekit-panel a { text-decoration: underline; text-underline-offset: .2em; }
+.sitekit-form label { display: block; margin-bottom: 5px; font-weight: 600; }
+.sitekit-form input:not([type=hidden]) { width: 100%; min-height: 44px; padding: 9px 12px; border: 1px solid #86938f; border-radius: 6px; background: white; color: #182321; font: inherit; }
+.sitekit-form .helptext { display: block; margin: 5px 0; font-size: 13px; line-height: 1.45; }
+.sitekit-form .errorlist { padding-left: 20px; color: #a42326; }
+.sitekit-form button, .sitekit-save button { min-height: 44px; border: 0; border-radius: 6px; padding: 9px 16px; color: #fff; background: #213c36; cursor: pointer; font: 600 15px system-ui, sans-serif; }
+.sitekit-list { list-style: none; padding: 0; }
+.sitekit-list li { padding: 14px 0; border-bottom: 1px solid #d7dfdb; }
+.sitekit-list small { display: inline-block; margin-left: 10px; }
+.sitekit-video { margin: 36px auto; }
+.sitekit-video video, .lesson-video { display: block; width: 100%; max-height: 520px; border-radius: 10px; }
+.sitekit-save { margin: 14px auto; }
+.sitekit-contact { display: block; }
+.sitekit-panel :focus-visible, .sitekit-save :focus-visible { outline: 3px solid #2e7062; outline-offset: 3px; }

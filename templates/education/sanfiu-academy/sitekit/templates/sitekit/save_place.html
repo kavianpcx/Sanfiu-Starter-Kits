@@ -1,0 +1,10 @@
+{% if user.is_authenticated %}
+<form class="sitekit-save" method="post" action="{% url 'sitekit:save_place' city.slug %}">
+  {% csrf_token %}
+  <button name="action" value="{% if saved %}remove{% else %}save{% endif %}">
+    {% if saved %}Remove saved city{% else %}Save city{% endif %}
+  </button>
+</form>
+{% else %}
+<p class="sitekit-save"><a href="{% url 'sitekit:login' %}?next={{ request.path|urlencode }}">Sign in to save this city</a></p>
+{% endif %}

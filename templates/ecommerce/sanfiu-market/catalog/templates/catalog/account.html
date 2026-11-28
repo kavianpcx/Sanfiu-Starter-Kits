@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}Your account · Sanfiu Market{% endblock %}
+{% block title %}Your account · {{ site_profile.name|default:"Sanfiu Market" }}{% endblock %}
 {% block content %}
 <section class="account-page wrap">
   <p class="eyebrow">YOUR SANFIU ACCOUNT</p>

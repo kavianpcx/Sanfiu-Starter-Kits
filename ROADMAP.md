@@ -5,13 +5,13 @@ Each project in this repository is a separate full-stack starter with its own se
 ## In the repository
 
 - **Sanfiu Market:** product catalog, cart, inventory, orders, and admin.
-- **Sanfiu Live:** event discovery, reservations, and capacity management.
-- **Sanfiu Marketplace:** seller review, moderated listings, multi-seller orders, and fulfillment status.
-- **Sanfiu Academy:** course catalog, enrollments, lessons, and learner progress.
+- **Sanfiu Live:** event discovery, capacity management, reservations, and attendee history.
+- **Sanfiu Marketplace:** seller review, moderated listings, buyer order history, and fulfillment.
+- **Sanfiu Academy:** course catalog, enrollments, lesson video, and learner progress.
 - **Sanfiu Tickets:** seller ticket offers, admin review, and unpaid ticket reservations.
-- **Sanfiu Devices:** product showcase, specifications, and inquiry capture.
-- **Sanfiu Weather:** editable sample city conditions and daily forecasts.
-- **Sanfiu World Clock:** IANA time-zone locations, live clocks, and a time converter.
+- **Sanfiu Devices:** product showcase, specifications, and visitor inquiry history.
+- **Sanfiu Weather:** editable sample forecasts and saved cities.
+- **Sanfiu World Clock:** IANA time-zone locations, live clocks, a time converter, and saved cities.
 
 ## Future ideas
 

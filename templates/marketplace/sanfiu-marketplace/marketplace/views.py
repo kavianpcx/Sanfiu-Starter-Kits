@@ -33,10 +33,11 @@ def storefront(request):
         products__is_active=True,
         products__seller__review_status=Seller.ReviewStatus.APPROVED,
     ).distinct()
+    stores = Seller.objects.filter(review_status=Seller.ReviewStatus.APPROVED, products__is_active=True).distinct()[:4]
     return render(
         request,
         "marketplace/storefront.html",
-        {"products": products, "categories": categories, "query": query, "selected_category": category_slug},
+        {"products": products, "categories": categories, "query": query, "selected_category": category_slug, "stores": stores},
     )
 
 
@@ -137,7 +138,11 @@ def checkout(request):
                 (products[product_id].price * quantity for product_id, quantity in requested.items()),
                 Decimal("0.00"),
             )
-            order = Order.objects.create(total=total, **form.cleaned_data)
+            order = Order.objects.create(
+                total=total,
+                user=request.user if request.user.is_authenticated else None,
+                **form.cleaned_data,
+            )
             for product_id, quantity in requested.items():
                 product = products[product_id]
                 OrderItem.objects.create(

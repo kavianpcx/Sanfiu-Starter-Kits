@@ -1,7 +1,10 @@
 from django.conf import settings
+from django.core.validators import FileExtensionValidator
 from django.db import models
+from django.templatetags.static import static
 from django.urls import reverse
 
+from sitekit.media import bundled_image
 
 class Course(models.Model):
     CATEGORY_CHOICES = [
@@ -22,6 +25,16 @@ class Course(models.Model):
     is_featured = models.BooleanField(default=False)
     is_published = models.BooleanField(default=False)
     created_at = models.DateTimeField(auto_now_add=True)
+
+    image = models.ImageField(upload_to="catalog/", blank=True)
+
+    @property
+    def display_image(self):
+        if self.image:
+            return self.image.url
+        if self.cover_image_url:
+            return self.cover_image_url
+        return bundled_image(self.slug)
 
     class Meta:
         ordering = ["-is_featured", "title"]
@@ -48,6 +61,7 @@ class Lesson(models.Model):
     summary = models.CharField(max_length=220, blank=True)
     content = models.TextField(help_text="Lesson notes. Keep it useful even when a video is added.")
     video_url = models.URLField(max_length=500, blank=True, help_text="Optional link to your hosted lesson video.")
+    video_file = models.FileField(upload_to="lessons/", validators=[FileExtensionValidator(["mp4", "webm"])], blank=True)
     duration_minutes = models.PositiveSmallIntegerField(default=10)
     position = models.PositiveSmallIntegerField(default=1)
     is_preview = models.BooleanField(default=False)
@@ -56,6 +70,14 @@ class Lesson(models.Model):
     class Meta:
         ordering = ["position", "id"]
         constraints = [models.UniqueConstraint(fields=["course", "slug"], name="unique_lesson_slug_per_course")]
+
+    @property
+    def playable_video(self):
+        if self.video_file:
+            return self.video_file.url
+        if not self.video_url and self.is_preview and self.course.slug == "designing-with-intention" and self.position == 1:
+            return static("demo/course-preview.mp4")
+        return ""
 
     def __str__(self):
         return f"{self.course.title} · {self.title}"

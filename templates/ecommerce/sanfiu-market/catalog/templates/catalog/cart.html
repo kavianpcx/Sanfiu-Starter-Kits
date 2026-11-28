@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}Your bag · Sanfiu Market{% endblock %}
+{% block title %}Your bag · {{ site_profile.name|default:"Sanfiu Market" }}{% endblock %}
 {% block content %}
   <section class="page-section wrap">
     <div class="page-heading"><p class="eyebrow">YOUR EDIT</p><h1>Shopping bag <span>({{ cart_count }})</span></h1></div>
@@ -8,7 +8,7 @@
         <div class="cart-items">
           {% for item in items %}
             <article class="cart-item">
-              <a class="cart-image" href="{{ item.product.get_absolute_url }}">{% if item.product.image_url %}<img src="{{ item.product.image_url }}" alt="{{ item.product.name }}">{% endif %}</a>
+              <a class="cart-image" href="{{ item.product.get_absolute_url }}">{% if item.product.display_image %}<img src="{{ item.product.display_image }}" alt="{{ item.product.name }}">{% endif %}</a>
               <div class="cart-item-info"><p class="product-category">{{ item.product.category.name|default:"Everyday" }}</p><a class="product-name" href="{{ item.product.get_absolute_url }}">{{ item.product.name }}</a><p>{{ item.product.summary }}</p><form class="quantity-form" method="post" action="{% url 'cart_update' item.product.id %}">{% csrf_token %}<label for="qty-{{ item.product.id }}">Qty</label><input id="qty-{{ item.product.id }}" name="quantity" type="number" value="{{ item.quantity }}" min="0" max="{{ item.product.stock }}"><button class="text-link" type="submit">Update</button><span class="muted">Set quantity to 0 to remove.</span></form></div>
               <strong class="cart-line-price">${{ item.line_total }}</strong>
             </article>

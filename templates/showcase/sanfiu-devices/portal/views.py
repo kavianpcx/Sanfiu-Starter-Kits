@@ -15,7 +15,11 @@ def device_detail(request,slug):
  device=get_object_or_404(Device,is_published=True,slug=slug)
  form=InquiryForm(request.POST or None)
  if request.method=="POST" and form.is_valid():
-  inquiry=form.save(commit=False);inquiry.device=device;inquiry.save();return redirect("inquiry_confirmation")
+  inquiry = form.save(commit=False)
+  inquiry.device = device
+  inquiry.user = request.user if request.user.is_authenticated else None
+  inquiry.save()
+  return redirect("inquiry_confirmation")
  return render(request,"portal/device_detail.html",{"device":device,"form":form})
 
 def inquiry_confirmation(request):

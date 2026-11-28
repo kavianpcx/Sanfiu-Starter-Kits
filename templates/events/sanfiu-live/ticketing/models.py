@@ -1,9 +1,11 @@
 import uuid
 
+from django.conf import settings
 from django.db import models
 from django.urls import reverse
 from django.core.validators import MinValueValidator
 
+from sitekit.media import bundled_image
 
 class Event(models.Model):
     CATEGORY_CHOICES = [
@@ -31,6 +33,16 @@ class Event(models.Model):
     is_published = models.BooleanField(default=True)
     created_at = models.DateTimeField(auto_now_add=True)
 
+    image = models.ImageField(upload_to="catalog/", blank=True)
+
+    @property
+    def display_image(self):
+        if self.image:
+            return self.image.url
+        if self.image_url:
+            return self.image_url
+        return bundled_image(self.slug)
+
     class Meta:
         ordering = ["starts_at"]
 
@@ -50,6 +62,7 @@ class Event(models.Model):
 
 
 class Booking(models.Model):
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, related_name="event_bookings", null=True, blank=True)
     public_id = models.UUIDField(default=uuid.uuid4, unique=True, editable=False)
     event = models.ForeignKey(Event, on_delete=models.PROTECT, related_name="bookings")
     attendee_name = models.CharField(max_length=120)
@@ -64,3 +77,11 @@ class Booking(models.Model):
 
     def __str__(self):
         return f"{self.event.title} · {self.attendee_name}"
+
+    @property
+    def account_label(self):
+        return f"{self.event.title} · {self.quantity} reserved"
+
+    @property
+    def account_url(self):
+        return reverse("booking_confirmation", kwargs={"public_id": self.public_id})

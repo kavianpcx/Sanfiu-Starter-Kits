@@ -2,7 +2,9 @@
 
 A customizable online learning starter with a course catalog, student accounts, enrollment, lesson pages, progress tracking, sample content, and an admin panel.
 
-![Sanfiu Academy UI preview](preview.svg)
+![Sanfiu Academy UI preview](preview.webp)
+
+[View mobile screenshot](preview-mobile.webp)
 
 ## Stack
 
@@ -15,7 +17,7 @@ A customizable online learning starter with a course catalog, student accounts, 
 
 - Searchable course catalog with categories and featured courses
 - Student signup, sign-in, enrollment, and personal learning dashboard
-- Ordered lesson pages with optional external video links
+- Ordered lesson pages with an in-page player for uploaded video and optional links to hosted lessons
 - Lesson completion and per-course progress tracking
 - Django admin for course content, enrollments, and progress
 - Demo courses and lessons that can be safely re-seeded
@@ -43,11 +45,17 @@ To use PostgreSQL in Docker, set a local password in `.env`, then run `docker co
 
 - Change course copy, instructors, levels, categories, and lessons in the admin panel.
 - Update the visual system in `static/css/site.css` and shared layout in `templates/base.html`.
-- Replace the sample cover image URLs with images you have permission to use.
+- Replace the bundled covers in the course editor.
 - Add course-specific fields or connect your preferred video hosting service in `academy/models.py`.
 
 ## Before deploying
 
-This starter handles free enrollment and lesson progress. It does not include paid course checkout, video hosting or access control, certificates, email notifications, or instructor payouts. The optional video link opens externally and is not protected. Docker Compose is for local development. Before deployment, use PostgreSQL, configure a private `DJANGO_SECRET_KEY`, set `DJANGO_DEBUG=0` and `DJANGO_ALLOWED_HOSTS`, serve static files over HTTPS, configure backups and email, and review Django's deployment checklist. Never use the sample values in production.
+This starter handles free enrollment and lesson progress. Paid enrollment, private video delivery, certificates, and instructor payouts require extra integrations. Local video uploads are public files. Access rules apply to lesson pages. Docker Compose is for local development. Before deployment, use PostgreSQL, configure a private `DJANGO_SECRET_KEY`, set `DJANGO_DEBUG=0` and `DJANGO_ALLOWED_HOSTS`, serve static files over HTTPS, configure backups and email, and review Django's deployment checklist. Never use the sample values in production.
 
-The software in this kit is MIT licensed. Sample photographs and remote services have separate terms.
+The software in this kit is MIT licensed. The included demo artwork is provided with the kit for use and replacement.
+
+## Site settings and media
+
+In Django admin, open **Website settings** and add a record. Set the site name, homepage headline and description, contact email, logo, cover photo, and optional MP4 or WebM. Set a text alternative when adding video. The app ships with local demo artwork. Where the content has an image field, upload an image in its admin editor or use an image URL.
+
+Uploaded files are served locally by the development server. On a deployment, configure public media storage and a media URL separately from the application origin. Password resets are printed to the terminal in development. For deployment, set `EMAIL_HOST`, `EMAIL_PORT`, `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD`, `EMAIL_USE_TLS`, and `DEFAULT_FROM_EMAIL` to your mail provider's settings.

@@ -26,6 +26,7 @@
     input.value=localValue(currentTime(),from.value).replace(" ","T");
     form.addEventListener("submit",(event)=>{
       event.preventDefault();
+      if (!input.value || !from.value || !to.value) return;
       const [datePart,timePart]=input.value.split("T");
       const [year,month,day]=datePart.split("-").map(Number);
       const [hour,minute]=timePart.split(":").map(Number);
@@ -35,6 +36,10 @@
         const get=(type)=>Number(parts.find((part)=>part.type===type)?.value||0);
         const represented=Date.UTC(get("year"),get("month")-1,get("day"),get("hour"),get("minute"));
         candidate=new Date(candidate.getTime()+Date.UTC(year,month-1,day,hour,minute)-represented);
+      }
+      if (localValue(candidate, from.value) !== input.value.replace("T", " ")) {
+        output.textContent = "This local time does not exist because the clocks change. Choose a different time.";
+        return;
       }
       output.textContent=new Intl.DateTimeFormat(undefined,{timeZone:to.value,weekday:"short",month:"short",day:"numeric",hour:"numeric",minute:"2-digit",timeZoneName:"short"}).format(candidate);
     });

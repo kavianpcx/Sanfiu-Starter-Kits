@@ -13,7 +13,7 @@ PRODUCTS = [
         "name": "Studio One Headphones", "slug": "studio-one-headphones",
         "summary": "Quiet detail. All-day comfort.",
         "description": "Over-ear wireless headphones with soft memory-foam cushions and clear, balanced sound.",
-        "price": "189.00", "image_url": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1000&q=85",
+        "price": "189.00", "image_url": "",
         "stock": 18, "is_featured": True,
     },
     {
@@ -22,7 +22,7 @@ PRODUCTS = [
         "name": "Everyday Pack", "slug": "everyday-pack",
         "summary": "A lighter way to carry more.",
         "description": "A durable everyday backpack with a padded laptop sleeve and thoughtful pocket layout.",
-        "price": "112.00", "image_url": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=1000&q=85",
+        "price": "112.00", "image_url": "",
         "stock": 9, "is_featured": True,
     },
     {
@@ -31,7 +31,7 @@ PRODUCTS = [
         "name": "Halo Table Light", "slug": "halo-table-light",
         "summary": "A softer glow for slow evenings.",
         "description": "A compact sculptural table lamp with a warm, diffused glow for desks and bedside tables.",
-        "price": "76.00", "image_url": "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=1000&q=85",
+        "price": "76.00", "image_url": "",
         "stock": 14, "is_featured": False,
     },
     {
@@ -40,7 +40,7 @@ PRODUCTS = [
         "name": "Arc Portable Speaker", "slug": "arc-portable-speaker",
         "summary": "Room-filling sound, ready to go.",
         "description": "A compact Bluetooth speaker with a fabric finish, warm sound, and a full-day battery.",
-        "price": "98.00", "image_url": "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=1000&q=85",
+        "price": "98.00", "image_url": "",
         "stock": 24, "is_featured": False,
     },
 ]
