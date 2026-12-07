@@ -1,0 +1,83 @@
+name: Sanfiu preview release validation (no publishing)
+
+on:
+  push:
+    branches: ['test/sanfiu-release-preview-3-20261207']
+    paths: ['.github/workflows/test-sanfiu-preview.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  kit:
+    name: Validate ${{ matrix.kit }} download
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        kit: [academy, devices, live, market, marketplace, tickets, weather, world-clock]
+    env:
+      KIT: ${{ matrix.kit }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: 466e7406c0544cf178db9be6a3d02ee56c32ebe8
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Verify ZIP CRC, expected file inventory, and exact source parity
+        run: |
+          python - <<'PY'
+          import os
+          from pathlib import Path, PurePosixPath
+          from zipfile import ZipFile
+          import sys
+          sys.path.insert(0, str(Path('scripts').resolve()))
+          from package_templates import should_include
+
+          name = "sanfiu-" + os.environ["KIT"]
+          (source,) = Path("templates").glob("*/" + name)
+          src = {
+              path.relative_to(source.parent).as_posix(): path
+              for path in source.rglob("*")
+              if path.is_file() and should_include(path.relative_to(source.parent))
+          }
+          with ZipFile(f"downloads/{name}.zip") as zipfile:
+              assert zipfile.testzip() is None, name
+              files = [member.filename for member in zipfile.infolist() if not member.is_dir()]
+              assert len(files) == len(set(files)), (name, "duplicate members")
+              assert all(not PurePosixPath(p).is_absolute() and ".." not in PurePosixPath(p).parts for p in files)
+              expected = {"manage.py", "requirements.txt", ".env.example", "preview.webp", "preview-mobile.webp", "README.md"}
+              assert expected <= {path[len(name) + 1:] for path in files if path.startswith(name + "/")}
+              assert set(files) == set(src), (name, sorted(set(files) - set(src)), sorted(set(src) - set(files)))
+              for p in files:
+                  assert zipfile.read(p) == src[p].read_bytes(), (name, p)
+              zipfile.extractall(os.environ["RUNNER_TEMP"])
+          print(f"{name}: {len(files)} download files match source exactly")
+          PY
+      - name: Install kit requirements and initialize a clean SQLite database
+        run: |
+          kit="$RUNNER_TEMP/sanfiu-$KIT"
+          cd "$kit"
+          python -m pip install --disable-pip-version-check -r requirements.txt
+          cp .env.example .env
+          python manage.py migrate --noinput
+          python manage.py seed_demo
+          python manage.py check
+          python manage.py makemigrations --check --dry-run
+      - name: Test live HTTP startup and built-in app workflows
+        run: |
+          script="$GITHUB_WORKSPACE/scripts/smoke_downloads.py"
+          kit="$RUNNER_TEMP/sanfiu-$KIT"
+          cd "$kit"
+          python manage.py runserver 127.0.0.1:8765 --noreload > "$RUNNER_TEMP/sanfiu-server.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          if ! curl --retry 20 --retry-delay 1 --retry-connrefused --connect-timeout 2 --max-time 10 --fail --silent --show-error http://127.0.0.1:8765/ -o /dev/null; then
+            cat "$RUNNER_TEMP/sanfiu-server.log"
+            exit 1
+          fi
+          curl --fail --silent --show-error http://127.0.0.1:8765/admin/login/ -o /dev/null
+          PYTHONPATH="$kit" python "$script" "$KIT"
