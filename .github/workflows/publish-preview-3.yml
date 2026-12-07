@@ -1,0 +1,65 @@
+name: Publish verified Sanfiu preview.3
+on:
+  push:
+    branches: ['publish/sanfiu-v0.3.0-preview.3']
+    paths: ['.github/workflows/publish-preview-3.yml']
+permissions:
+  actions: read
+  contents: write
+concurrency: sanfiu-preview-3-publication
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: '466e7406c0544cf178db9be6a3d02ee56c32ebe8'
+          persist-credentials: false
+      - name: Verify the tested commit, then draft and publish the prerelease
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CANDIDATE: '466e7406c0544cf178db9be6a3d02ee56c32ebe8'
+          TEST_RUN: '47922154776'
+          TEST_WORKFLOW_SHA: '131b83e186ac6643a4923dda5cb568427afd66a9'
+          TAG: v0.3.0-preview.3
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$CANDIDATE"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$TEST_RUN" | jq -e --arg sha "$TEST_WORKFLOW_SHA" '.head_sha == $sha and .status == "completed" and .conclusion == "success"'
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$TEST_RUN/jobs?per_page=100" | jq -e '.total_count == 8 and all(.jobs[]; .conclusion == "success")'
+          gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/$TAG" | jq -e --arg ref "refs/tags/$TAG" 'all(.[]; .ref != $ref)'
+          gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" | jq -es --arg tag "$TAG" 'add | all(.[]; .tag_name != $tag)'
+          mkdir publish-assets
+          for kit in academy devices live market marketplace tickets weather world-clock; do
+            zip="downloads/sanfiu-$kit.zip"
+            test -s "$zip"
+            unzip -tq "$zip"
+            cp "$zip" publish-assets/
+          done
+          (cd publish-assets && sha256sum sanfiu-*.zip > SHA256SUMS.txt)
+          cat > release-notes.md <<'NOTES'
+          This preview refreshes all eight standalone Django starter kits: Academy, Devices, Live, Market, Marketplace, Tickets, Weather, and World Clock.
+          
+          - Updated project downloads and desktop/mobile previews.
+          - Expanded demo account and kit-specific workflows. See each kit's README for setup and known limitations.
+          - Verified each downloadable ZIP against repository source, then tested dependency installation, fresh database setup, live HTTP startup, and kit-specific behavior.
+          
+          This is a preview using sample data, not a production deployment. Verify the downloadable ZIPs with `SHA256SUMS.txt`.
+          NOTES
+          gh release create "$TAG" publish-assets/* --repo "$GITHUB_REPOSITORY" --target "$CANDIDATE" --draft --prerelease --latest=false --title 'Sanfiu Starter Kits · Refreshed previews and downloads' --notes-file release-notes.md
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json databaseId,isDraft,isPrerelease,targetCommitish > draft.json
+          jq -e --arg sha "$CANDIDATE" '.isDraft and .isPrerelease and .targetCommitish == $sha' draft.json
+          release_id=$(jq -er .databaseId draft.json)
+          gh api "repos/$GITHUB_REPOSITORY/releases/$release_id/assets?per_page=100" > assets.json
+          jq -e 'length == 9' assets.json
+          for file in publish-assets/*; do
+            name=$(basename "$file")
+            digest="sha256:$(sha256sum "$file" | cut -d ' ' -f1)"
+            jq -e --arg name "$name" --arg digest "$digest" 'any(.[]; .name == $name and .state == "uploaded" and .digest == $digest)' assets.json
+          done
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$CANDIDATE"
+          gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --draft=false --prerelease --latest=false
+          gh api "repos/$GITHUB_REPOSITORY/releases/tags/$TAG" | jq -e '(.draft | not) and .prerelease and (.assets | length == 9)'
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/$TAG" --jq .sha)" = "$CANDIDATE"
