@@ -33,7 +33,9 @@ jobs:
           import os
           from pathlib import Path, PurePosixPath
           from zipfile import ZipFile
-          from scripts.package_templates import should_include
+          import sys
+          sys.path.insert(0, str(Path('scripts').resolve()))
+          from package_templates import should_include
 
           name = "sanfiu-" + os.environ["KIT"]
           (source,) = Path("templates").glob("*/" + name)
