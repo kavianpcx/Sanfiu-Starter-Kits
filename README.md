@@ -1,6 +1,6 @@
 # Sanfiu Starter Kits
 
-Eleven free, standalone website kits built with Python and Django. Every ZIP contains the frontend, backend, migrations, sample data, public accounts, Django admin, and a setup guide. The software is [MIT licensed](LICENSE).
+Eleven free, standalone website kits built with Python and Django. Every ZIP contains the frontend, backend, migrations, sample data, public accounts, Django admin, and a setup guide. **Sanfiu Starter Kits is open source under the [MIT License](LICENSE).** You can use, modify, and redistribute the code, including commercially, as long as you keep the required copyright and license notices.
 
 [Browse the 11 kits](#choose-a-kit) · [Run locally](#run-a-kit-locally) · [راهنمای فارسی](#راهنمای-سریع-فارسی)
 
@@ -55,6 +55,8 @@ Copy-Item .env.example .env
 **Optional: edit the site in admin.** Open a second terminal in the same folder. Run `.venv/bin/python manage.py createsuperuser` on macOS/Linux or `.\.venv\Scripts\python.exe manage.py createsuperuser` on Windows. Use the username and password you choose to sign in at [http://127.0.0.1:8000/admin/](http://127.0.0.1:8000/admin/).
 
 ## راهنمای سریع فارسی
+
+**این پروژه متن‌بازه و با [مجوز MIT](LICENSE) منتشر می‌شه.**
 
 ۱. از [گالری قالب‌ها](#choose-a-kit) روی **Download ZIP** بزن و فایل رو از حالت فشرده خارج کن. ترمینال رو توی پوشه‌ای باز کن که فایل `manage.py` داخلشه.  
 ۲. دستورهای [ویندوز](#windows-powershell) یا [مک و لینوکس](#macos-or-linux) رو کپی کن. وقتی سرور بالا اومد، توی مرورگر [این آدرس](http://127.0.0.1:8000/) رو باز کن.  
