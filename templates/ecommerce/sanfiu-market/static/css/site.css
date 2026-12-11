@@ -1,4 +1,7 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap');
+@font-face { font-family: 'DM Sans'; src: url('../fonts/dm-sans-latin-wght-normal.woff2') format('woff2'); font-style: normal; font-weight: 100 1000; font-display: swap; }
+@font-face { font-family: 'Playfair Display'; src: url('../fonts/playfair-display-latin-wght-normal.woff2') format('woff2'); font-style: normal; font-weight: 400 900; font-display: swap; }
+@font-face { font-family: 'Playfair Display'; src: url('../fonts/playfair-display-latin-wght-italic.woff2') format('woff2'); font-style: italic; font-weight: 400 900; font-display: swap; }
+
 
 :root{--ink:#1e2724;--muted:#76817b;--paper:#f5f3ed;--white:#fffefa;--line:#dddcd4;--green:#d5e6c4;--dark:#27382f;--orange:#f37754;--serif:'Playfair Display',Georgia,serif;--sans:'DM Sans',Arial,sans-serif}
 *{box-sizing:border-box}
@@ -51,3 +54,32 @@ body{background:#fff;color:#202b38;font-size:14px}.wrap{width:min(1240px,calc(10
   .market-hero-foot { display: none; }
   .market-hero-product { min-height: 210px; }
 }
+
+/* Responsive edition: preserve this kit's palette and give its content room. */
+:root { --reading-color: #3b4e60; }
+body { font-size: 1rem; }
+.market-hero { border-radius: clamp(.85rem, 2vw, 1.65rem); overflow: clip; }
+.market-hero-copy > p:not(.eyebrow,.market-kicker) { font-size: clamp(.9375rem, 1.45vw, 1.0625rem); line-height: 1.6; }
+.product-grid { gap: clamp(.85rem, 2vw, 1.4rem); }
+:is(.product-grid) > * { min-width: 0; }
+.product-card { border-radius: .9rem; transition: box-shadow .18s ease, transform .18s ease; }
+.product-name { font-size: clamp(1rem, 2vw, 1.23rem); line-height: 1.25; overflow-wrap: anywhere; }
+.product-summary, .product-category { font-size: .875rem; line-height: 1.5; color: var(--reading-color); overflow-wrap: anywhere; }
+.section-heading > p, .section-head > p, .panel-heading > p { font-size: .9375rem; color: var(--reading-color); }
+.site-header nav { font-size: .875rem; }
+.category-nav, .category-chips { font-size: .875rem; }
+.category-chips .chip, .category-nav a { font-size: .875rem; }
+.site-footer :is(a, p, span), footer .footer-inner { font-size: .875rem; overflow-wrap: anywhere; }
+@media (hover: hover) {
+  .product-card:hover, .product-card:focus-within { transform: translateY(-2px); box-shadow: 0 .45rem 1.4rem #13223815; }
+}
+@media (max-width: 650px) {
+  .market-hero-copy { padding: clamp(1rem, 6vw, 1.65rem); min-width: 0; }
+  .site-header .search, .site-header .location-search { width: 100%; }
+  .section-heading, .section-head { gap: .5rem; }
+}
+@media (max-width: 365px) { main .product-grid { grid-template-columns: minmax(0, 1fr); } }
+.section-heading .catalog-heading { margin: 0; font-size: clamp(1.8rem, 5vw, 2.45rem); line-height: 1.15; }
+
+.shop-section .category-chips { margin-block: 1rem 1.4rem; }
+.detail-summary .product-summary, .checkout-form label, .account-heading p { font-size: .9375rem; }

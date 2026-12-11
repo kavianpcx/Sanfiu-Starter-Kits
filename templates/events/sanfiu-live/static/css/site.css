@@ -1,4 +1,7 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap');
+@font-face { font-family: 'DM Sans'; src: url('../fonts/dm-sans-latin-wght-normal.woff2') format('woff2'); font-style: normal; font-weight: 100 1000; font-display: swap; }
+@font-face { font-family: 'Playfair Display'; src: url('../fonts/playfair-display-latin-wght-normal.woff2') format('woff2'); font-style: normal; font-weight: 400 900; font-display: swap; }
+@font-face { font-family: 'Playfair Display'; src: url('../fonts/playfair-display-latin-wght-italic.woff2') format('woff2'); font-style: italic; font-weight: 400 900; font-display: swap; }
+
 
 :root{--ink:#182421;--muted:#78857f;--paper:#f4f3ed;--white:#fffefa;--line:#dcdfd8;--dark:#182421;--mint:#cfe6d9;--orange:#f28b67;--serif:'Playfair Display',Georgia,serif;--sans:'DM Sans',Arial,sans-serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:14px;-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button,input{font:inherit}.wrap{width:min(1160px,calc(100% - 56px));margin-inline:auto}
@@ -21,3 +24,30 @@
   .site-header nav a { min-height: 36px; display: inline-flex; align-items: center; font-size: 13px; }
   .event-date { font-size: 13px; }
 }
+
+/* Responsive edition: preserve this kit's palette and give its content room. */
+:root { --reading-color: #425a4d; }
+body { font-size: 1rem; }
+.hero { border-radius: clamp(.85rem, 2vw, 1.65rem); overflow: clip; }
+.hero-copy > p:not(.eyebrow,.market-kicker) { font-size: clamp(.9375rem, 1.45vw, 1.0625rem); line-height: 1.6; }
+.event-grid { gap: clamp(.85rem, 2vw, 1.4rem); }
+:is(.event-grid) > * { min-width: 0; }
+.event-card { border-radius: .9rem; transition: box-shadow .18s ease, transform .18s ease; }
+.event-title { font-size: clamp(1rem, 2vw, 1.23rem); line-height: 1.25; overflow-wrap: anywhere; }
+.event-summary, .event-meta { font-size: .875rem; line-height: 1.5; color: var(--reading-color); overflow-wrap: anywhere; }
+.section-heading > p, .section-head > p, .panel-heading > p { font-size: .9375rem; color: var(--reading-color); }
+.site-header nav { font-size: .875rem; }
+.category-nav, .category-chips { font-size: .875rem; }
+.category-chips .chip, .category-nav a { font-size: .875rem; }
+.site-footer :is(a, p, span), footer .footer-inner { font-size: .875rem; overflow-wrap: anywhere; }
+@media (hover: hover) {
+  .event-card:hover, .event-card:focus-within { transform: translateY(-2px); box-shadow: 0 .45rem 1.4rem #13223815; }
+}
+@media (max-width: 650px) {
+  .hero-copy { padding: clamp(1rem, 6vw, 1.65rem); min-width: 0; }
+  .site-header .search, .site-header .location-search { width: 100%; }
+  .section-heading, .section-head { gap: .5rem; }
+}
+@media (max-width: 365px) { main .event-grid { grid-template-columns: minmax(0, 1fr); } }
+
+.detail-facts p, .booking-card label { font-size: .875rem; }

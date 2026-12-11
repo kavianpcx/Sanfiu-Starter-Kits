@@ -1,0 +1,5 @@
+A password reset was requested for {{ user.get_username }}.
+
+{{ protocol }}://{{ domain }}{% url 'sitekit:reset_confirm' uidb64=uid token=token %}
+
+If you didn't request this, you can ignore this email.

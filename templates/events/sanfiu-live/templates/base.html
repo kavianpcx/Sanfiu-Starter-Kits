@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="{% static 'sitekit/site.css' %}">
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <div class="announcement">Make a little room for something good <span>✳</span> Discover events near you</div>
   <header class="site-header wrap">
     <a class="wordmark" href="{% url 'event_list' %}">{% if site_profile.name or site_profile.logo %}{% include "sitekit/brand.html" %}{% else %}sanfiu<span>live</span>{% endif %}</a>
@@ -26,7 +27,7 @@
     {% for slug, label in event_categories %}<a href="{% url 'event_list' %}?category={{ slug }}">{{ label }}</a>{% endfor %}
     <a href="{% url 'event_list' %}#about">About Sanfiu</a>
   </nav>
-  <main>
+  <main id="main-content" tabindex="-1">
     {% if messages %}<div class="messages wrap" aria-live="polite">{% for message in messages %}<div class="message message-{{ message.tags }}">{{ message }}</div>{% endfor %}</div>{% endif %}
     {% block content %}{% endblock %}
   </main>

@@ -13,6 +13,10 @@ Each project in this repository is a separate full-stack starter with its own se
 - **Sanfiu Weather:** editable sample forecasts and saved cities.
 - **Sanfiu World Clock:** IANA time-zone locations, live clocks, a time converter, and saved cities.
 
+- **Formline Studio:** architecture portfolio with case studies and project inquiries.
+- **Relay:** SaaS landing page, feature library, and waitlist.
+- **Fieldnotes:** searchable magazine with articles and reader signups.
+
 ## Future ideas
 
 - Private file hub with managed object storage and role-based access.

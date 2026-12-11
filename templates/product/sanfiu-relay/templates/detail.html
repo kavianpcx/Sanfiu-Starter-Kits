@@ -1,0 +1,3 @@
+{% extends 'base.html' %}{% block title %}{{ entry.title }} | {{ brand.name }}{% endblock %}{% block content %}
+<article class="wrap block detail"><a class="text-link" href="{% url 'index' %}">← {{ brand.main }}</a><div class="detail-title"><p class="eyebrow">{{ entry.meta|default:entry.category }}</p><h1>{{ entry.title }}</h1><p class="lede">{{ entry.description }}</p></div>
+{% if entry.image or entry.demo_art %}<div class="detail-art">{% include 'media.html' %}</div>{% endif %}<div class="body-copy">{{ entry.body|linebreaks }}</div></article>{% if related %}<section class="wrap block"><h2>Explore more</h2>{% include 'cards.html' with items=related %}</section>{% endif %}{% endblock %}
