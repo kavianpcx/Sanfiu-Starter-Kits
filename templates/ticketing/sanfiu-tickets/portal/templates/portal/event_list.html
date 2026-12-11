@@ -23,7 +23,7 @@
 
 <section class="wrap shows-section" id="shows">
   <div class="section-head"><div><p class="eyebrow">ON THE BIG SCREEN & OUTDOORS</p><h2>Find your next outing.</h2></div><span class="section-caption">Sample sessions · Prices in USD</span></div>
-  <div class="ticket-filters"><a href="{% url 'event_list' %}" class="{% if not selected_category %}active{% endif %}">All tickets</a>{% for slug,label in event_categories %}<a class="{% if selected_category == slug %}active{% endif %}" href="?category={{ slug }}{% if query %}&q={{ query|urlencode }}{% endif %}">{{ label }}</a>{% endfor %}</div>
+  <div class="ticket-filters"><a href="{% url 'event_list' %}{% if query %}?q={{ query|urlencode }}{% endif %}" class="{% if not selected_category %}active{% endif %}"{% if not selected_category %} aria-current="true"{% endif %}>All tickets</a>{% for slug,label in event_categories %}<a class="{% if selected_category == slug %}active{% endif %}"{% if selected_category == slug %} aria-current="true"{% endif %} href="?category={{ slug }}{% if query %}&q={{ query|urlencode }}{% endif %}">{{ label }}</a>{% endfor %}</div>
   {% if events %}
     <div class="show-grid">
     {% for event in events %}

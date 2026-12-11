@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="{% static 'sitekit/site.css' %}">
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <div class="market-announcement">A fresh edit for the week <span>·</span> Find something useful today</div>
   <header class="site-header">
     <a class="wordmark" href="{% url 'storefront' %}" aria-label="{{ site_profile.name|default:'Sanfiu Market' }} home">{% if site_profile.name or site_profile.logo %}{% include "sitekit/brand.html" %}{% else %}sanfiu<span>market</span>{% endif %}</a>
@@ -30,7 +31,7 @@
     {% for category in nav_categories %}<a href="{% url 'storefront' %}?category={{ category.slug }}">{{ category.name }}</a>{% endfor %}
     <a href="{% url 'storefront' %}#story">About this kit</a>
   </nav>
-  <main>
+  <main id="main-content" tabindex="-1">
     {% if messages %}<div class="messages wrap" aria-live="polite">{% for message in messages %}<div class="message message-{{ message.tags }}">{{ message }}</div>{% endfor %}</div>{% endif %}
     {% block content %}{% endblock %}
   </main>

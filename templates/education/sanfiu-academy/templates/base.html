@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="{% static 'sitekit/site.css' %}">
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <div class="topline"><span>LEARNING THAT FITS YOUR DAY</span><span>Small steps. Useful skills. Your pace.</span></div>
   <header class="site-header wrap">
     <a class="brand" href="{% url 'course_list' %}">{% if site_profile.name or site_profile.logo %}{% include "sitekit/brand.html" %}{% else %}<span class="brand-mark">s</span><span>sanfiu<span class="brand-light">academy</span></span>{% endif %}</a>
@@ -18,7 +19,7 @@
     <nav class="account-nav" aria-label="Account">{% if user.is_authenticated %}<a href="{% url 'dashboard' %}">My learning</a><form method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit">Sign out</button></form>{% else %}<a href="{% url 'login' %}">Sign in</a><a class="nav-join" href="{% url 'signup' %}">Join free</a>{% endif %}</nav>
   </header>
   <nav class="category-nav wrap" aria-label="Course categories"><a href="{% url 'course_list' %}" class="{% if not selected_category %}nav-current{% endif %}">All courses</a>{% for slug,label in course_categories %}<a href="{% url 'course_list' %}?category={{ slug }}" class="{% if selected_category == slug %}nav-current{% endif %}">{{ label }}</a>{% endfor %}</nav>
-  <main>
+  <main id="main-content" tabindex="-1">
     {% if messages %}<div class="messages wrap" aria-live="polite">{% for message in messages %}<div class="message message-{{ message.tags }}">{{ message }}</div>{% endfor %}</div>{% endif %}
     {% block content %}{% endblock %}
   </main>

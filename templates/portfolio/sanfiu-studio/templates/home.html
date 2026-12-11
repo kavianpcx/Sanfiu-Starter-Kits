@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% load static %}{% block content %}
+<section class="hero wrap" aria-labelledby="headline"><div class="hero-copy"><p class="eyebrow">{{ brand.tag }}</p><h1 id="headline">{{ site_profile.hero_title|default:brand.title }}</h1><p class="lede">{{ site_profile.hero_description|default:brand.intro }}</p><div class="actions"><a class="button" href="{% url 'index' %}">{{ brand.main }} <span aria-hidden="true">↗</span></a><a class="text-link" href="{% url 'contact' %}">{{ brand.cta }}</a></div></div>
+<div class="hero-visual">{% if site_profile.cover %}<img src="{{ site_profile.cover.url }}" alt="" width="900" height="620" fetchpriority="high">{% else %}{% include 'hero.html' %}{% endif %}</div></section>
+{% include "sitekit/media.html" %}
+<section class="wrap block home-feature" aria-labelledby="selected"><div class="section-head"><div><p class="eyebrow">{{ brand.main }}</p><h2 id="selected">{{ brand.heading }}</h2></div><a class="text-link" href="{% url 'index' %}">View all <span aria-hidden="true">↗</span></a></div>{% include 'cards.html' %}</section>
+<section class="wrap block"><div class="band"><div><p class="eyebrow">{{ brand.tag }}</p><h2>{{ brand.form_title }}</h2></div><a class="button" href="{% url 'contact' %}">{{ brand.cta }} <span aria-hidden="true">↗</span></a></div></section>{% endblock %}

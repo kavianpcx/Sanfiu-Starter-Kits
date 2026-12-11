@@ -1,4 +1,7 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap');
+@font-face { font-family: 'DM Sans'; src: url('../fonts/dm-sans-latin-wght-normal.woff2') format('woff2'); font-style: normal; font-weight: 100 1000; font-display: swap; }
+@font-face { font-family: 'Playfair Display'; src: url('../fonts/playfair-display-latin-wght-normal.woff2') format('woff2'); font-style: normal; font-weight: 400 900; font-display: swap; }
+@font-face { font-family: 'Playfair Display'; src: url('../fonts/playfair-display-latin-wght-italic.woff2') format('woff2'); font-style: italic; font-weight: 400 900; font-display: swap; }
+
 :root{--ink:#252d39;--muted:#808794;--paper:#f7f6f1;--white:#fffefa;--line:#e0e1dc;--navy:#222c39;--blue:#cfd9e3;--coral:#ef8869;--serif:'Playfair Display',Georgia,serif;--sans:'DM Sans',Arial,sans-serif}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:14px;-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}.wrap{width:min(1160px,calc(100% - 56px));margin:auto}
 .announcement{height:31px;background:var(--navy);color:#e3e9ef;display:flex;justify-content:center;align-items:center;gap:9px;font-size:9px;letter-spacing:.04em}.announcement span{color:var(--coral)}.site-header{height:82px;display:grid;grid-template-columns:1fr minmax(240px,450px) 1fr;align-items:center;gap:28px}.wordmark{font-size:24px;font-weight:700;letter-spacing:-.07em}.wordmark span{font-size:11px;letter-spacing:.18em;text-transform:uppercase;margin-left:8px;font-weight:500;color:#738092}.search{height:42px;border:1px solid var(--line);background:var(--white);display:flex;align-items:center;padding:0 10px 0 13px;gap:9px;border-radius:3px}.search svg{width:17px;fill:none;stroke:#8390a0;stroke-width:1.6}.search input{flex:1;min-width:0;border:0;outline:none;background:transparent;font-size:10px}.search button{border:0;background:none;font-size:9px;font-weight:600;color:#424e5f;cursor:pointer}.header-actions{display:flex;justify-content:flex-end;align-items:center;gap:20px;font-size:10px;font-weight:600}.bag-link{display:flex;gap:7px;align-items:center}.bag-link span{border:1px solid #bbc2ca;width:21px;height:21px;border-radius:50%;display:grid;place-items:center;font-size:8px}.category-nav{height:42px;background:#fbfaf6;border-block:1px solid #e9e8e2;display:flex;justify-content:center;align-items:center;gap:31px;font-size:9px;color:#657080;white-space:nowrap}.category-nav a:hover,.header-actions a:hover{color:#cf7359}
@@ -20,3 +23,31 @@
   .hero-art { min-height: 208px; }
   .header-actions a { font-size: 12px; }
 }
+
+/* Responsive edition: preserve this kit's palette and give its content room. */
+:root { --reading-color: #4c5563; }
+body { font-size: 1rem; }
+.hero { border-radius: clamp(.85rem, 2vw, 1.65rem); overflow: clip; }
+.hero-copy > p:not(.eyebrow,.market-kicker) { font-size: clamp(.9375rem, 1.45vw, 1.0625rem); line-height: 1.6; }
+.product-grid { gap: clamp(.85rem, 2vw, 1.4rem); }
+:is(.product-grid) > * { min-width: 0; }
+.product-grid article { border-radius: .9rem; transition: box-shadow .18s ease, transform .18s ease; }
+.product-name { font-size: clamp(1rem, 2vw, 1.23rem); line-height: 1.25; overflow-wrap: anywhere; }
+.product-meta p, .product-summary { font-size: .875rem; line-height: 1.5; color: var(--reading-color); overflow-wrap: anywhere; }
+.section-heading > p, .section-head > p, .panel-heading > p { font-size: .9375rem; color: var(--reading-color); }
+.site-header nav { font-size: .875rem; }
+.category-nav, .category-chips { font-size: .875rem; }
+.category-chips .chip, .category-nav a { font-size: .875rem; }
+.site-footer :is(a, p, span), footer .footer-inner { font-size: .875rem; overflow-wrap: anywhere; }
+@media (hover: hover) {
+  .product-grid article:hover, .product-grid article:focus-within { transform: translateY(-2px); box-shadow: 0 .45rem 1.4rem #13223815; }
+}
+@media (max-width: 650px) {
+  .hero-copy { padding: clamp(1rem, 6vw, 1.65rem); min-width: 0; }
+  .site-header .search, .site-header .location-search { width: 100%; }
+  .section-heading, .section-head { gap: .5rem; }
+}
+@media (max-width: 365px) { main .product-grid { grid-template-columns: minmax(0, 1fr); } }
+
+.shop-section .category-chips { margin-block: 1rem 1.4rem; }
+.seller-dashboard label, .seller-form label, .cart-item .product-name { font-size: .875rem; }

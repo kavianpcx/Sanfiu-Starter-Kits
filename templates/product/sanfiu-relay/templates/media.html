@@ -1,0 +1,1 @@
+{% load static %}{% if entry.image %}<img src="{{ entry.image.url }}" alt="{{ entry.image_alt }}" width="900" height="620"{% if lazy %} loading="lazy"{% endif %}>{% elif entry.demo_art %}<img src="{% static entry.demo_art %}" alt="{{ entry.image_alt }}" width="900" height="620"{% if lazy %} loading="lazy"{% endif %}>{% endif %}

@@ -27,12 +27,12 @@
 
   <section class="shop-section wrap" id="shop">
     <div class="section-heading">
-      <div><p class="market-kicker">{% if query %}SEARCH{% else %}SHOP THE CATALOG{% endif %}</p><h2>{% if query %}Results for “{{ query }}”{% else %}Popular right now{% endif %}</h2></div>
+      <div><p class="market-kicker">{% if query %}SEARCH{% else %}SHOP THE CATALOG{% endif %}</p><{% if query or not featured_product %}h1{% else %}h2{% endif %} class="catalog-heading">{% if query %}Results for “{{ query }}”{% else %}Popular right now{% endif %}</{% if query or not featured_product %}h1{% else %}h2{% endif %}></div>
 
     </div>
     <div class="category-chips">
-      <a class="chip {% if not selected_category %}chip-active{% endif %}" href="{% url 'storefront' %}{% if query %}?q={{ query|urlencode }}{% endif %}">All departments</a>
-      {% for category in categories %}<a class="chip {% if selected_category == category.slug %}chip-active{% endif %}" href="?category={{ category.slug }}{% if query %}&q={{ query|urlencode }}{% endif %}">{{ category.name }}</a>{% endfor %}
+      <a class="chip {% if not selected_category %}chip-active{% endif %}"{% if not selected_category %} aria-current="true"{% endif %} href="{% url 'storefront' %}{% if query %}?q={{ query|urlencode }}{% endif %}">All departments</a>
+      {% for category in categories %}<a class="chip {% if selected_category == category.slug %}chip-active{% endif %}"{% if selected_category == category.slug %} aria-current="true"{% endif %} href="?category={{ category.slug }}{% if query %}&q={{ query|urlencode }}{% endif %}">{{ category.name }}</a>{% endfor %}
     </div>
     {% if products %}
       <div class="product-grid">

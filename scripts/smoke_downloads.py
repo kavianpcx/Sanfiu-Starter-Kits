@@ -7,6 +7,8 @@ import sys
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
+from package_templates import should_include
+
 ROOT = Path(__file__).resolve().parents[1]
 
 DETAILS = {
@@ -18,6 +20,9 @@ DETAILS = {
     "tickets": "/events/the-last-comet/",
     "weather": "/cities/san-francisco/",
     "world-clock": "/cities/new-york/",
+    "studio": "/projects/courtyard-house/",
+    "relay": "/features/release-board/",
+    "fieldnotes": "/stories/the-long-way-home/",
 }
 
 SIGNUP = {
@@ -81,7 +86,7 @@ def exercise(name):
         home = get("/")
         detail = DETAILS[name]
         get(detail)
-        if name != "world-clock":
+        if name not in {"world-clock", "studio", "relay", "fieldnotes"}:
             assert b"/static/demo/" in home
         staff = user.objects.create_superuser("staffuser", "staff@example.test", PASSWORD)
         client.force_login(staff)
@@ -162,6 +167,15 @@ def exercise(name):
                 "email": "seller@example.test", "password1": PASSWORD, "password2": PASSWORD,
             })
             get("/sell/")
+        elif name in {"studio", "relay", "fieldnotes"}:
+            fields = {"email": EMAIL}
+            if name == "studio":
+                fields |= {"name": "Example Studio Client", "message": "A proposal for a small residential renovation."}
+            get("/contact/")
+            response = post("/contact/", fields)
+            assert response["Location"] == "/contact/received/"
+            get(response["Location"])
+            assert apps.get_model("portal.Response").objects.filter(email=EMAIL).count() == 1
         elif name in {"weather", "world-clock"}:
             slug = detail.strip("/").split("/")[-1]
             route = reverse("sitekit:save_place", kwargs={"slug": slug})
@@ -188,6 +202,15 @@ def main():
                 assert zipped.testzip() is None
                 for filename in ("preview.webp", "preview-mobile.webp", ".env.example"):
                     assert f"{archive.stem}/{filename}" in zipped.namelist(), (archive.name, filename)
+                source, = (ROOT / "templates").glob("*/" + archive.stem)
+                expected = {
+                    path.relative_to(source.parent).as_posix(): path
+                    for path in source.rglob("*")
+                    if path.is_file() and should_include(path.relative_to(source.parent))
+                }
+                members = zipped.namelist()
+                assert len(members) == len(set(members)) and set(members) == set(expected), archive.name
+                assert all(zipped.read(member) == path.read_bytes() for member, path in expected.items()), archive.name
                 zipped.extractall(directory)
             kit = Path(directory) / archive.stem
             for arguments in (("migrate", "--noinput"), ("seed_demo",), ("check",), ("makemigrations", "--check", "--dry-run")):

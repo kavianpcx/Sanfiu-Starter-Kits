@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}{{ heading }}{% endblock %}
+{% block content %}
+<section class="sitekit-panel">
+  <h1>{{ heading }}</h1>
+  {% if form %}
+    <form method="post" class="sitekit-form">
+      {% csrf_token %}
+      {{ form.as_p }}
+      {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+      <button type="submit">{{ heading }}</button>
+    </form>
+  {% else %}
+    <p>This link has expired or has already been used.</p>
+    <a href="{% url 'sitekit:password_reset' %}">Request another link</a>
+  {% endif %}
+  {% if is_login %}
+    <p><a href="{% url 'sitekit:signup' %}">Create an account</a> · <a href="{% url 'sitekit:password_reset' %}">Forgot password?</a></p>
+  {% elif is_signup %}
+    <p>Already have an account? <a href="{% url 'sitekit:login' %}">Sign in</a></p>
+  {% endif %}
+</section>
+{% endblock %}
