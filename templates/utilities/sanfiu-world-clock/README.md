@@ -2,7 +2,12 @@
 
 ![Sanfiu World Clock UI preview](preview.webp)
 
-[View mobile screenshot](preview-mobile.webp)
+<details>
+<summary>Mobile screenshot</summary>
+
+![Sanfiu World Clock running on a phone-sized screen](preview-mobile.webp)
+
+</details>
 
 A full-stack world-clock starter with an admin-managed city list, live local clocks, and a browser-side time-zone converter. All interface copy is in English.
 

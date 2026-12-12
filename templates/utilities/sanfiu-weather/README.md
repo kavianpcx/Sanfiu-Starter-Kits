@@ -2,7 +2,12 @@
 
 ![Sanfiu Weather running with sample data](preview.webp)
 
-[View mobile screenshot](preview-mobile.webp)
+<details>
+<summary>Mobile screenshot</summary>
+
+![Sanfiu Weather running on a phone-sized screen](preview-mobile.webp)
+
+</details>
 
 A weather dashboard starter with a current-conditions panel, hourly forecast strip, 10-day city pages, location search, and Django admin. Its sample forecasts are editable database records. The project does not fetch live weather data until a provider is connected.
 

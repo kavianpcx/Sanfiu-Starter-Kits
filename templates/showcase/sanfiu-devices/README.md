@@ -2,7 +2,12 @@
 
 ![Sanfiu Devices UI preview](preview.webp)
 
-[View mobile screenshot](preview-mobile.webp)
+<details>
+<summary>Mobile screenshot</summary>
+
+![Sanfiu Devices running on a phone-sized screen](preview-mobile.webp)
+
+</details>
 
 An original device showcase starter with product storytelling, spec pages, and an inquiry workflow. The layout takes cues from clean product-launch sites while using its own brand, text, and assets.
 

@@ -4,7 +4,12 @@ A customizable full-stack starter for a small online store. It includes a respon
 
 ![Sanfiu Market UI preview](preview.webp)
 
-[View mobile screenshot](preview-mobile.webp)
+<details>
+<summary>Mobile screenshot</summary>
+
+![Sanfiu Market running on a phone-sized screen](preview-mobile.webp)
+
+</details>
 
 ## Stack
 

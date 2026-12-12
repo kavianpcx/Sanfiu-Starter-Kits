@@ -4,7 +4,12 @@ A customizable event discovery and ticket reservation starter. It includes a res
 
 ![Sanfiu Live UI preview](preview.webp)
 
-[View mobile screenshot](preview-mobile.webp)
+<details>
+<summary>Mobile screenshot</summary>
+
+![Sanfiu Live running on a phone-sized screen](preview-mobile.webp)
+
+</details>
 
 ## Stack
 

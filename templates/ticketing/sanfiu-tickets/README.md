@@ -2,7 +2,12 @@
 
 ![Sanfiu Tickets running with sample data](preview.webp)
 
-[View mobile screenshot](preview-mobile.webp)
+<details>
+<summary>Mobile screenshot</summary>
+
+![Sanfiu Tickets running on a phone-sized screen](preview-mobile.webp)
+
+</details>
 
 A cinema and attraction ticket-marketplace starter with movie discovery, dated screenings, venue details, seller offers, quantity-limited reservations, seller approval, and Django admin. The demo seed includes fictional film sessions and water-park day passes.
 

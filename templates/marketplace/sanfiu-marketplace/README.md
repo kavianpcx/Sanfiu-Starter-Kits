@@ -2,7 +2,12 @@
 
 ![Sanfiu Marketplace UI preview](preview.webp)
 
-[View mobile screenshot](preview-mobile.webp)
+<details>
+<summary>Mobile screenshot</summary>
+
+![Sanfiu Marketplace running on a phone-sized screen](preview-mobile.webp)
+
+</details>
 
 A multi-seller storefront with a seller application flow, admin review, seller-only product management, and per-item order fulfillment status. Buyers can sign in to track orders or use the guest checkout. Admin manages sellers, listings, and orders.
 

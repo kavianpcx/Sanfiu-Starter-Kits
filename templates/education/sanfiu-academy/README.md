@@ -4,7 +4,12 @@ A customizable online learning starter with a course catalog, student accounts, 
 
 ![Sanfiu Academy UI preview](preview.webp)
 
-[View mobile screenshot](preview-mobile.webp)
+<details>
+<summary>Mobile screenshot</summary>
+
+![Sanfiu Academy running on a phone-sized screen](preview-mobile.webp)
+
+</details>
 
 ## Stack
 
