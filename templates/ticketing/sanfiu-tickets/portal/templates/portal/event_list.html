@@ -1,18 +1,19 @@
 {% extends "base.html" %}
 {% block title %}Movies and tickets · {{ site_profile.name|default:"Sanfiu Tickets" }}{% endblock %}
+{% block body_class %}tickets-home{% endblock %}
 {% block content %}
 <section class="ticket-hero wrap">
   <div class="ticket-hero-copy">
-    <p class="eyebrow"><span class="eyebrow-light"></span> THE NIGHT STARTS HERE</p>
-    <h1>{% if site_profile.hero_title %}{{ site_profile.hero_title }}{% else %}Pick a film.<br><em>Make a night of it.</em>{% endif %}</h1>
-    <p>{% if site_profile.hero_description %}{{ site_profile.hero_description }}{% else %}Find cinema sessions and water-park passes, compare available ticket offers, then reserve a place.{% endif %}</p>
+    <p class="eyebrow"><span class="eyebrow-light"></span> THE OUTING GUIDE</p>
+    <h1>{% if site_profile.hero_title %}{{ site_profile.hero_title }}{% else %}Take your<br><em>seat.</em>{% endif %}</h1>
+    <p>{% if site_profile.hero_description %}{{ site_profile.hero_description }}{% else %}From the big screen to a day outside. Find a showtime, compare offers, and reserve your spot.{% endif %}</p>
     <a class="ticket-hero-button" href="#shows">Browse showtimes <span>↓</span></a>
   </div>
   {% if featured_event %}
   <a class="featured-show" href="{{ featured_event.get_absolute_url }}">
     <img src="{% if site_profile.cover %}{{ site_profile.cover.url }}{% else %}{{ featured_event.display_image }}{% endif %}" alt="{{ featured_event.title }} poster">
     <span class="featured-show-shade"></span>
-    <span class="featured-show-tag">FEATURED SCREENING</span>
+    <span class="featured-show-tag">IN THE SPOTLIGHT</span>
     <span class="featured-show-caption"><small>{{ featured_event.get_category_display|upper }} · {{ featured_event.city }}</small><strong>{{ featured_event.title }}</strong><b>{{ featured_event.starts_at|date:"D · M j · g:i A" }} &nbsp; ↗</b></span>
     <span class="reel-stamp">NOW<br>SHOWING</span>
   </a>
@@ -23,7 +24,7 @@
 
 <section class="wrap shows-section" id="shows">
   <div class="section-head"><div><p class="eyebrow">ON THE BIG SCREEN & OUTDOORS</p><h2>Find your next outing.</h2></div><span class="section-caption">Sample sessions · Prices in USD</span></div>
-  <div class="ticket-filters"><a href="{% url 'event_list' %}" class="{% if not selected_category %}active{% endif %}">All tickets</a>{% for slug,label in event_categories %}<a class="{% if selected_category == slug %}active{% endif %}" href="?category={{ slug }}{% if query %}&q={{ query|urlencode }}{% endif %}">{{ label }}</a>{% endfor %}</div>
+  <div class="ticket-filters"><a href="{% url 'event_list' %}" class="{% if not selected_category %}active{% endif %}" {% if not selected_category %}aria-current="true"{% endif %}>All tickets</a>{% for slug,label in event_categories %}<a class="{% if selected_category == slug %}active{% endif %}" {% if selected_category == slug %}aria-current="true"{% endif %} href="?category={{ slug }}{% if query %}&q={{ query|urlencode }}{% endif %}">{{ label }}</a>{% endfor %}</div>
   {% if events %}
     <div class="show-grid">
     {% for event in events %}

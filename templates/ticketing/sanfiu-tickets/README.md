@@ -1,6 +1,6 @@
 # Sanfiu Tickets
 
-![Illustrative Sanfiu Tickets interface preview](preview.webp)
+![Sanfiu Tickets running with sample data](preview.webp)
 
 [View mobile screenshot](preview-mobile.webp)
 

@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap');
 
 :root{--ink:#1e2724;--muted:#76817b;--paper:#f5f3ed;--white:#fffefa;--line:#dddcd4;--green:#d5e6c4;--dark:#27382f;--orange:#f37754;--serif:'Playfair Display',Georgia,serif;--sans:'DM Sans',Arial,sans-serif}
 *{box-sizing:border-box}

@@ -1,6 +1,6 @@
 # Sanfiu Weather
 
-![Illustrative Sanfiu Weather interface preview](preview.webp)
+![Sanfiu Weather running with sample data](preview.webp)
 
 [View mobile screenshot](preview-mobile.webp)
 

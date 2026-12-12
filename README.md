@@ -4,7 +4,9 @@ Eight free, standalone website kits built with Python and Django. Every ZIP cont
 
 ## Choose a kit
 
-The images below are screenshots from the running kits. Open an image for the full desktop view, or use the mobile preview and ZIP links.
+Each kit has a distinct homepage built around its primary task: browse a shop, book an event, start a lesson, compare a device, or look up a place. The redesign uses a tighter alignment grid, clear action hierarchy, keyboard focus, and lightweight, optional motion rather than a shared effect on every kit.
+
+The previews below were captured from the running, seeded kits. Open any image for the full desktop view, or choose its mobile preview. Each ZIP contains the same source shown here.
 
 | | |
 | --- | --- |

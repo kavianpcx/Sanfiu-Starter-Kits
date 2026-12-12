@@ -2,16 +2,16 @@
 {% block title %}{% if query %}{{ query }} · {% endif %}Sanfiu Market{% endblock %}
 {% block content %}
   {% if not query and featured_product %}
-  <section class="market-hero wrap">
+  <section class="market-hero wrap" aria-labelledby="market-headline">
     <div class="market-hero-copy">
-      <p class="market-kicker"><span></span> THE WEEKLY DROP</p>
-      <h1>{% if site_profile.hero_title %}{{ site_profile.hero_title }}{% else %}Good finds.<br><em>Better prices.</em>{% endif %}</h1>
-      <p>{% if site_profile.hero_description %}{{ site_profile.hero_description }}{% else %}Discover useful things for work, home, and everything in between.{% endif %}</p>
-      <a class="market-primary" href="#shop">Shop products <b>→</b></a>
+      <p class="market-kicker"><span></span> THE WEEKLY EDIT</p>
+      <h1 id="market-headline">{% if site_profile.hero_title %}{{ site_profile.hero_title }}{% else %}Find your<br>next <em>favorite.</em>{% endif %}</h1>
+      <p>{% if site_profile.hero_description %}{{ site_profile.hero_description }}{% else %}A considered collection of objects for the way you work, live, and move.{% endif %}</p>
+      <a class="market-primary" href="#shop">Explore the collection <b aria-hidden="true">→</b></a>
 
     </div>
     <a class="market-hero-product" href="{{ featured_product.get_absolute_url }}">
-      <span class="market-deal">TODAY'S PICK</span>
+      <span class="market-deal"><b aria-hidden="true">✦</b> Featured pick</span>
       {% if site_profile.cover or featured_product.display_image %}<img src="{% if site_profile.cover %}{{ site_profile.cover.url }}{% else %}{{ featured_product.display_image }}{% endif %}" alt="{{ featured_product.name }}">{% else %}<span class="market-product-placeholder">S</span>{% endif %}
       <span class="market-hero-product-caption"><span>{{ featured_product.category.name|default:"Featured" }}</span><strong>{{ featured_product.name }}</strong><b>${{ featured_product.price }} <i>View item →</i></b></span>
     </a>
@@ -19,9 +19,9 @@
   {% endif %}
 
   <section class="market-benefits wrap" aria-label="Store information">
-    <div><b>↗</b><span><strong>Quick checkout</strong><small>A simple, clear order flow</small></span></div>
-    <div><b>□</b><span><strong>Curated catalog</strong><small>Browse by department</small></span></div>
-    <div><b>⌂</b><span><strong>See availability</strong><small>Stock shown on each product</small></span></div>
+    <div><b aria-hidden="true">→</b><span><strong>Quick checkout</strong><small>A simple, clear order flow</small></span></div>
+    <div><b aria-hidden="true">□</b><span><strong>Curated catalog</strong><small>Browse by department</small></span></div>
+    <div><b aria-hidden="true">⌂</b><span><strong>See availability</strong><small>Stock shown on each product</small></span></div>
     <a href="#shop">Browse all departments <b>→</b></a>
   </section>
 
@@ -31,8 +31,8 @@
 
     </div>
     <div class="category-chips">
-      <a class="chip {% if not selected_category %}chip-active{% endif %}" href="{% url 'storefront' %}{% if query %}?q={{ query|urlencode }}{% endif %}">All departments</a>
-      {% for category in categories %}<a class="chip {% if selected_category == category.slug %}chip-active{% endif %}" href="?category={{ category.slug }}{% if query %}&q={{ query|urlencode }}{% endif %}">{{ category.name }}</a>{% endfor %}
+      <a class="chip {% if not selected_category %}chip-active{% endif %}"{% if not selected_category %} aria-current="true"{% endif %} href="{% url 'storefront' %}{% if query %}?q={{ query|urlencode }}{% endif %}">All departments</a>
+      {% for category in categories %}<a class="chip {% if selected_category == category.slug %}chip-active{% endif %}"{% if selected_category == category.slug %} aria-current="true"{% endif %} href="?category={{ category.slug }}{% if query %}&q={{ query|urlencode }}{% endif %}">{{ category.name }}</a>{% endfor %}
     </div>
     {% if products %}
       <div class="product-grid">
